@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: B1 Preliminary Mock Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #0f172a; /* Deep slate */
+            color: #f8fafc;
+        }
+        .timer-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .input-style {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 2px solid #334155;
+            transition: border-color 0.3s;
+        }
+        .input-style:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        /* Custom Radio Button Styling */
+        input[type="radio"] {
+            accent-color: #3b82f6;
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+        /* Make calendar dropdown icon white */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+        .step-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .step-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Broken image fallback styling */
+        img {
+            min-height: 100px;
+            background-color: #1e293b;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
+
+    <!-- Header & Progress -->
+    <div class="w-full max-w-4xl mb-6">
+        <div class="flex justify-between items-end mb-2">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400 tracking-tight">
+                    Mr. Rocha’s English Class
+                </h1>
+                <h2 class="text-lg text-slate-400 font-semibold uppercase tracking-wider">B1 Preliminary Listening Mock Test</h2>
+            </div>
+            <div id="timerDisplay" class="hidden timer-font text-2xl font-bold text-teal-400 bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 shadow-lg">
+                36:00
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div id="progressContainer" class="w-full bg-slate-800 rounded-full h-3 shadow-inner hidden">
+            <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-teal-400 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Card -->
+    <main class="w-full max-w-4xl glass-card rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-10 relative">
+        
+        <!-- STEP 0: Intro/Details -->
+        <section id="step0" class="step-section active text-center">
+            <div class="mb-8">
+                <svg class="w-20 h-20 mx-auto text-blue-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <h3 class="text-3xl font-bold mb-2">Welcome to your Mock Test</h3>
+                <p class="text-slate-300">Please enter your details to begin. The test is exactly 36 minutes long.</p>
+            </div>
+            
+            <div class="max-w-md mx-auto space-y-6 text-left">
+                <div>
+                    <label for="studentName" class="block text-sm font-bold text-slate-300 mb-2">Full Name</label>
+                    <input type="text" id="studentName" placeholder="e.g., Alex Johnson" class="w-full px-4 py-3 rounded-xl input-style shadow-sm">
+                </div>
+                <div>
+                    <label for="testDate" class="block text-sm font-bold text-slate-300 mb-2">Date</label>
+                    <input type="date" id="testDate" class="w-full px-4 py-3 rounded-xl input-style shadow-sm">
+                </div>
+                <button onclick="startTest()" class="w-full mt-4 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg transform transition hover:-translate-y-1 text-lg">
+                    Start Test Now
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 1: Part 1 (7 Questions) -->
+        <section id="step1" class="step-section">
+            <h3 class="text-2xl font-bold text-blue-400 mb-2">Part 1: Multiple Choice (Pictures)</h3>
+            <p class="text-slate-300 mb-6">Listen to the seven short recordings. For each question, choose the correct picture (A, B, or C).</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 mb-8 shadow-inner">
+                <p class="font-bold text-teal-400 mb-2 text-sm uppercase tracking-wider">Audio Part 1</p>
+                <audio controls class="w-full rounded-lg outline-none">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    <source src="audio1.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-6" id="part1-questions">
+                <!-- Q1 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">1. Which is the girl’s favourite photo?</p>
+                    <img src="image1.jpg" alt="Missing: image1.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q1" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q1" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q1" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">2. What should people not do?</p>
+                    <img src="image2.jpg" alt="Missing: image2.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q2" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q2" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q2" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">3. What has the woman studied in college this week?</p>
+                    <img src="image3.jpg" alt="Missing: image3.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q3" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q3" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q3" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">4. Where does the man prefer to swim?</p>
+                    <img src="image4.jpg" alt="Missing: image4.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q4" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q4" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q4" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">5. What did the students enjoy learning about in the lecture today?</p>
+                    <img src="image5.jpg" alt="Missing: image5.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q5" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q5" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q5" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">6. How did the family travel in Iceland?</p>
+                    <img src="image6.jpg" alt="Missing: image6.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q6" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q6" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q6" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">7. What did the friends learn about in the TV programme?</p>
+                    <img src="image7.jpg" alt="Missing: image7.jpg" class="w-full max-w-3xl rounded-lg shadow-md border border-slate-600 mb-4 p-2 bg-white object-contain">
+                    <div class="flex space-x-8 mt-2">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q7" value="A"> <span class="font-bold text-xl">A</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q7" value="B"> <span class="font-bold text-xl">B</span></label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q7" value="C"> <span class="font-bold text-xl">C</span></label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-end">
+                <button onclick="changeStep(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">Next Part ➔</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: Part 2 (6 Questions) -->
+        <section id="step2" class="step-section">
+            <h3 class="text-2xl font-bold text-blue-400 mb-2">Part 2: Multiple Choice (Short texts)</h3>
+            <p class="text-slate-300 mb-6">You will hear an interview in which a businesswoman called Carla Smith is talking about her life and work. For each question, choose the correct answer, A, B or C.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 mb-8 shadow-inner">
+                <p class="font-bold text-teal-400 mb-2 text-sm uppercase tracking-wider">Audio Part 2</p>
+                <audio controls class="w-full rounded-lg outline-none">
+                    <source src="audio2.mp3" type="audio/mpeg">
+                    <source src="audio2.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-6" id="part2-questions">
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">8. Why did Carla change the way she worked?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q8" value="A"> <span class="text-lg"><strong>A</strong> She didn’t enjoy the work she did.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q8" value="B"> <span class="text-lg"><strong>B</strong> She spent very little time at home.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q8" value="C"> <span class="text-lg"><strong>C</strong> She had health problems.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">9. What does Carla say about running her own business?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q9" value="A"> <span class="text-lg"><strong>A</strong> She continues to work a lot of hours.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q9" value="B"> <span class="text-lg"><strong>B</strong> It allows her to take more holidays.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q9" value="C"> <span class="text-lg"><strong>C</strong> She earns more than she used to.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">10. What changes did Carla make to her exercise routine?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q10" value="A"> <span class="text-lg"><strong>A</strong> She does more exercise than she used to.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q10" value="B"> <span class="text-lg"><strong>B</strong> She does a new kind of exercise now.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q10" value="C"> <span class="text-lg"><strong>C</strong> She exercises at a different time of day.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">11. How does Carla feel about her health and eating habits?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q11" value="A"> <span class="text-lg"><strong>A</strong> guilty about having too many snacks</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q11" value="B"> <span class="text-lg"><strong>B</strong> delighted that she has discovered new foods</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q11" value="C"> <span class="text-lg"><strong>C</strong> surprised that she now feels so much better</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">12. Where does Carla spend time with her sisters?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q12" value="A"> <span class="text-lg"><strong>A</strong> in her own home</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q12" value="B"> <span class="text-lg"><strong>B</strong> at the cinema</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q12" value="C"> <span class="text-lg"><strong>C</strong> at the local pool</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700">
+                    <p class="font-bold mb-4 text-lg">13. Which time-saving idea does Carla find efficient?</p>
+                    <div class="flex flex-col space-y-3">
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q13" value="A"> <span class="text-lg"><strong>A</strong> checking emails on the way to work</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q13" value="B"> <span class="text-lg"><strong>B</strong> having a lot of similar clothes</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer hover:text-blue-400 transition bg-slate-800 p-3 rounded-lg border border-transparent hover:border-blue-500/30">
+                            <input type="radio" name="q13" value="C"> <span class="text-lg"><strong>C</strong> making lists of jobs to do</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+                <button onclick="changeStep(-1)" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">← Back</button>
+                <button onclick="changeStep(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">Next Part ➔</button>
+            </div>
+        </section>
+
+        <!-- STEP 3: Part 3 (6 Questions - Gap Fill) -->
+        <section id="step3" class="step-section">
+            <h3 class="text-2xl font-bold text-blue-400 mb-2">Part 3: Gap Fill</h3>
+            <p class="text-slate-300 mb-6">You will hear a talk about an exercise class called Extreme Bootcamp. For each question, fill in the missing information in the numbered space.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 mb-8 shadow-inner">
+                <p class="font-bold text-teal-400 mb-2 text-sm uppercase tracking-wider">Audio Part 3</p>
+                <audio controls class="w-full rounded-lg outline-none">
+                    <source src="audio3.mp3" type="audio/mpeg">
+                    <source src="audio3.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="bg-slate-800/70 p-6 sm:p-10 rounded-xl border border-slate-600 shadow-lg text-lg leading-loose text-slate-200">
+                <h4 class="text-3xl font-extrabold text-white mb-8 text-center uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">Extreme Bootcamp</h4>
+                
+                <p class="mb-4">
+                    The <strong>(14)</strong> <input type="text" name="q14" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> use the name ‘bootcamp’ for soldiers’ training.
+                </p>
+                <p class="mb-4">
+                    Extreme Bootcamp takes place on a <strong>(15)</strong> <input type="text" name="q15" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> so you can exercise and look at the river.
+                </p>
+                <p class="mb-4">
+                    Members start each class at 6.30 am by doing some <strong>(16)</strong> <input type="text" name="q16" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> .
+                </p>
+                <p class="mb-4">
+                    Wear the same clothes as for other exercise classes, and bring good <strong>(17)</strong> <input type="text" name="q17" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> .
+                </p>
+                <p class="mb-4">
+                    The next bootcamp starts on <strong>(18)</strong> <input type="text" name="q18" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> .
+                </p>
+                <p class="mb-4">
+                    Contact Ellie <strong>(19)</strong> <input type="text" name="q19" class="input-style inline-block w-40 px-3 py-1 rounded-md text-center mx-2 shadow-sm font-bold tracking-wide" placeholder="..."> for more information.
+                </p>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+                <button onclick="changeStep(-1)" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">← Back</button>
+                <button onclick="changeStep(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">Next Part ➔</button>
+            </div>
+        </section>
+
+        <!-- STEP 4: Part 4 (6 Questions) -->
+        <section id="step4" class="step-section">
+            <h3 class="text-2xl font-bold text-blue-400 mb-2">Part 4: Correct / Incorrect</h3>
+            <p class="text-slate-300 mb-6">Look at the six sentences for this part. You will hear a young woman called Sylvia and a man called Ted talking about using social media. Decide if each sentence is correct or incorrect. If it is correct, select 'Yes (A)'. If it is not correct, select 'No (B)'.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 mb-8 shadow-inner">
+                <p class="font-bold text-teal-400 mb-2 text-sm uppercase tracking-wider">Audio Part 4</p>
+                <audio controls class="w-full rounded-lg outline-none">
+                    <source src="audio4.mp3" type="audio/mpeg">
+                    <source src="audio4.wav" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-4" id="part4-questions">
+                <!-- Generated statements from transcript -->
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">20. Sylvia feels bad about spending so much time on Instagram.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q20" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q20" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">21. Ted turns his mobile phone off when he goes to bed.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q21" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q21" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">22. Ted knows that looking at screens at night is bad for his sleep.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q22" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q22" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">23. Sylvia wishes Snapchat photos didn't disappear so quickly.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q23" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q23" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">24. Sylvia and Ted agree that people should use Facebook however they want.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q24" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q24" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <p class="font-bold text-lg sm:w-2/3">25. Ted thinks Twitter is a useful way to learn new things.</p>
+                    <div class="flex space-x-6 sm:w-1/3 sm:justify-end">
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q25" value="A"> <span class="font-bold">Yes (A)</span></label>
+                        <label class="flex items-center space-x-2 cursor-pointer hover:text-blue-400 transition"><input type="radio" name="q25" value="B"> <span class="font-bold">No (B)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between">
+                <button onclick="changeStep(-1)" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 px-8 rounded-lg shadow transition">← Back</button>
+                <button onclick="submitTest()" class="bg-teal-500 hover:bg-teal-400 text-slate-900 font-extrabold py-3 px-8 rounded-lg shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-1">Submit Test</button>
+            </div>
+        </section>
+
+        <!-- STEP 5: Results -->
+        <section id="step5" class="step-section text-center">
+            <h2 class="text-4xl font-extrabold text-white mb-2">Test Complete!</h2>
+            <p id="resultName" class="text-xl text-slate-300 mb-8"></p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-center items-center">
+                    <p class="text-slate-400 uppercase tracking-widest font-bold text-sm mb-2">Total Score</p>
+                    <div class="text-5xl font-extrabold text-blue-400 mb-1" id="scoreDisplay">0/25</div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-center items-center">
+                    <p class="text-slate-400 uppercase tracking-widest font-bold text-sm mb-2">Percentage</p>
+                    <div class="text-5xl font-extrabold text-purple-400 mb-1" id="percentageDisplay">0%</div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-center items-center">
+                    <p class="text-slate-400 uppercase tracking-widest font-bold text-sm mb-2">CEFR Level</p>
+                    <div class="text-5xl font-extrabold text-teal-400 mb-1" id="cefrDisplay">-</div>
+                </div>
+            </div>
+
+            <!-- Suggestions container if score is below 80% -->
+            <div id="suggestionsSection"></div>
+
+            <div class="text-left space-y-4 mb-8" id="feedbackSection">
+                <h3 class="text-2xl font-bold border-b border-slate-700 pb-2 mb-4">Detailed Feedback</h3>
+                <!-- Feedback injected here via JS -->
+            </div>
+
+            <button onclick="resetTest()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-4 px-10 rounded-xl shadow transition text-lg mt-4">
+                ↺ Take the Test Again
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-slate-500 text-sm font-semibold">
+        © Mr. Rocha’s English Class - Interactive Worksheet
+    </footer>
+
+    <script>
+        // --- CONFIGURATION ---
+        // TEACHER INSTRUCTIONS: Update parts 2, and 3 with the real correct answers if needed.
+        // Part 1 answers have been updated.
+        // For Part 3 (Q14-Q19), answers are strings. Keep them lowercase for easy matching.
+        const CORRECT_ANSWERS = {
+            // Updated Part 1 answers
+            q1: 'C', q2: 'B', q3: 'A', q4: 'A', q5: 'A', q6: 'C', q7: 'A',
+            // Placeholder answers for Part 2 - PLEASE UPDATE IF NEEDED
+            q8: 'B', q9: 'A', q10: 'C', q11: 'C', q12: 'B', q13: 'C',
+            // Placeholder answers for Part 3 - PLEASE UPDATE IF NEEDED
+            q14: 'people', q15: 'park', q16: 'stretching', q17: 'shoes', q18: 'monday', q19: 'smith',
+            // Accurately graded Part 4 answers based on transcript
+            q20: 'B', // Sylvia doesn't feel guilty (No)
+            q21: 'B', // Ted leaves his mobile on (No)
+            q22: 'A', // Ted read that screens make it difficult to sleep (Yes)
+            q23: 'A', // Sylvia wishes they didn't disappear (Yes)
+            q24: 'A', // They both agree change is positive and people should do what they want (Yes)
+            q25: 'A'  // Ted says it's a good way to learn (Yes)
+        };
+        
+        let currentStep = 0;
+        const totalSteps = 4; // Excluding step 0 (intro) and step 5 (results)
+        
+        let timerInterval;
+        let timeRemaining = 36 * 60; // 36 minutes in seconds
+
+        function startTest() {
+            const name = document.getElementById('studentName').value.trim();
+            const date = document.getElementById('testDate').value;
+            
+            if (!name || !date) {
+                alert("Please enter your name and select a date before starting!");
+                return;
+            }
+
+            document.getElementById('timerDisplay').classList.remove('hidden');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            
+            startTimer();
+            goToStep(1);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeRemaining < 300) { // Under 5 minutes
+                document.getElementById('timerDisplay').classList.add('text-red-500');
+                document.getElementById('timerDisplay').classList.remove('text-teal-400');
+            }
+        }
+
+        function goToStep(step) {
+            // Stop all audio players when changing steps
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+
+            // Hide all steps
+            document.querySelectorAll('.step-section').forEach(el => el.classList.remove('active'));
+            // Show target step
+            document.getElementById(`step${step}`).classList.add('active');
+            currentStep = step;
+            
+            // Update progress bar
+            if (step > 0 && step <= totalSteps) {
+                const progress = ((step - 1) / totalSteps) * 100;
+                document.getElementById('progressBar').style.width = `${progress}%`;
+            } else if (step > totalSteps) {
+                document.getElementById('progressBar').style.width = `100%`;
+            }
+        }
+
+        function changeStep(direction) {
+            const newStep = currentStep + direction;
+            if (newStep >= 1 && newStep <= totalSteps) {
+                goToStep(newStep);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Stop audio
+            document.querySelectorAll('audio').forEach(audio => audio.pause());
+
+            let scores = { part1: 0, part2: 0, part3: 0, part4: 0 };
+            let totalScore = 0;
+
+            // Grade Part 1 (1-7)
+            for(let i=1; i<=7; i++) {
+                const ans = document.querySelector(`input[name="q${i}"]:checked`)?.value;
+                if (ans === CORRECT_ANSWERS[`q${i}`]) scores.part1++;
+            }
+            // Grade Part 2 (8-13)
+            for(let i=8; i<=13; i++) {
+                const ans = document.querySelector(`input[name="q${i}"]:checked`)?.value;
+                if (ans === CORRECT_ANSWERS[`q${i}`]) scores.part2++;
+            }
+            // Grade Part 3 (14-19)
+            for(let i=14; i<=19; i++) {
+                const ans = document.querySelector(`input[name="q${i}"]`)?.value.trim().toLowerCase();
+                if (ans === CORRECT_ANSWERS[`q${i}`]) scores.part3++;
+            }
+            // Grade Part 4 (20-25)
+            for(let i=20; i<=25; i++) {
+                const ans = document.querySelector(`input[name="q${i}"]:checked`)?.value;
+                if (ans === CORRECT_ANSWERS[`q${i}`]) scores.part4++;
+            }
+
+            totalScore = scores.part1 + scores.part2 + scores.part3 + scores.part4;
+
+            displayResults(totalScore, scores);
+        }
+
+        function displayResults(totalScore, scores) {
+            const name = document.getElementById('studentName').value;
+            const date = document.getElementById('testDate').value;
+            
+            document.getElementById('resultName').innerHTML = `Great effort, <span class="font-bold text-white">${name}</span>! Date: ${date}`;
+            document.getElementById('scoreDisplay').textContent = `${totalScore}/25`;
+
+            // Percentage Calculation
+            const percentage = Math.round((totalScore / 25) * 100);
+            const percentageColorClass = percentage >= 80 ? "text-purple-400" : (percentage >= 50 ? "text-yellow-400" : "text-red-400");
+            const percentageEl = document.getElementById('percentageDisplay');
+            percentageEl.textContent = `${percentage}%`;
+            percentageEl.className = `text-5xl font-extrabold mb-1 ${percentageColorClass}`;
+
+            // CEFR Calculation (Using Official Cambridge B1 Preliminary Scale)
+            let cefr = "Below A2";
+            let colorClass = "text-red-400";
+            if (totalScore >= 23) { cefr = "B2"; colorClass = "text-teal-400"; }
+            else if (totalScore >= 18) { cefr = "B1"; colorClass = "text-blue-400"; }
+            else if (totalScore >= 11) { cefr = "A2"; colorClass = "text-yellow-400"; }
+            
+            const cefrEl = document.getElementById('cefrDisplay');
+            cefrEl.textContent = cefr;
+            cefrEl.className = `text-5xl font-extrabold mb-1 ${colorClass}`;
+
+            // Provide 5 Suggestions if score is below 80% (Below 20/25)
+            let suggestionsHTML = "";
+            if (percentage < 80) {
+                suggestionsHTML = `
+                <div class="bg-orange-900/20 p-6 rounded-2xl border border-orange-500/50 mb-10 text-left shadow-lg">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <svg class="w-8 h-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <h4 class="text-2xl font-bold text-orange-400">Level Up! 5 Tips to Improve Your Score:</h4>
+                    </div>
+                    <ul class="list-disc pl-6 space-y-3 text-slate-300 text-lg">
+                        <li><strong>Listen daily:</strong> Listen to English podcasts or radio for at least 15 minutes a day to get used to different accents and speeds.</li>
+                        <li><strong>Beware of distractors:</strong> In multiple-choice questions, speakers often mention all the options. Wait for the full context before deciding.</li>
+                        <li><strong>Use preparation time:</strong> Read the questions and underline key words <em>before</em> the audio starts so you know exactly what to listen for.</li>
+                        <li><strong>Practice spelling:</strong> For gap-fill tasks, practice spelling common vocabulary like days, months, times, and places accurately.</li>
+                        <li><strong>Watch with English subtitles:</strong> Watch English movies or videos with English subtitles to help connect spoken pronunciation with written words.</li>
+                    </ul>
+                </div>
+                `;
+            }
+            document.getElementById('suggestionsSection').innerHTML = suggestionsHTML;
+
+            // Generate Detailed Feedback
+            const feedbackHTML = `
+                ${getFeedbackCard("Part 1 (Pictures)", scores.part1, 7, "Listen for distractors. Usually, all three images are mentioned, but only one answers the specific question.")}
+                ${getFeedbackCard("Part 2 (Short Texts)", scores.part2, 6, "Focus on the speaker's attitude or opinion. Don't just match words from the options to the audio.")}
+                ${getFeedbackCard("Part 3 (Gap Fill)", scores.part3, 6, "Spelling matters! Always predict the type of word missing (number, day, noun) before listening.")}
+                ${getFeedbackCard("Part 4 (Correct / Incorrect)", scores.part4, 6, "The questions follow the order of the interview. Try to identify when the interviewer asks a new question.")}
+            `;
+            document.getElementById('feedbackSection').innerHTML = `<h3 class="text-2xl font-bold border-b border-slate-700 pb-2 mb-4">Detailed Feedback</h3>` + feedbackHTML;
+
+            // Hide UI elements
+            document.getElementById('timerDisplay').classList.add('hidden');
+            goToStep(5);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getFeedbackCard(partName, score, max, tip) {
+            const percentage = score / max;
+            let statusColor = percentage >= 0.7 ? 'border-teal-500' : (percentage >= 0.5 ? 'border-yellow-500' : 'border-red-500');
+            
+            return `
+            <div class="bg-slate-800 p-4 rounded-xl border-l-4 ${statusColor} mb-3 shadow-md">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-lg">${partName}</span>
+                    <span class="font-mono text-xl bg-slate-900 px-3 py-1 rounded">${score}/${max}</span>
+                </div>
+                <p class="text-slate-400 text-sm"><span class="font-bold text-blue-300">Teacher's Tip:</span> ${tip}</p>
+            </div>
+            `;
+        }
+
+        function resetTest() {
+            // Reset state
+            clearInterval(timerInterval);
+            timeRemaining = 36 * 60;
+            updateTimerDisplay();
+            document.getElementById('timerDisplay').classList.remove('text-red-500');
+            document.getElementById('timerDisplay').classList.add('text-teal-400');
+            document.getElementById('timerDisplay').classList.add('hidden');
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // Clear inputs
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+            
+            // Reset suggestions block
+            document.getElementById('suggestionsSection').innerHTML = '';
+            
+            // Go home
+            goToStep(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+    </script>
+</body>
+</html>
